@@ -72,7 +72,6 @@ class InputStatement : public Statement {
   std::string name;
 };
 
-// If：左表达式，右表达式， op， line
 class IfStatement : public Statement {
  public:
   explicit IfStatement(const std::string& originLine,
