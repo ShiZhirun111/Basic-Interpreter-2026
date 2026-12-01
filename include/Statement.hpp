@@ -41,5 +41,51 @@ class GotoStatement : public Statement {
  private:
   int targetLine;  // goto的行号
 };
+
+class PrintStatement : public Statement {
+ public:
+  explicit PrintStatement(const std::string& originLine,
+                          std::unique_ptr<Expression> ptr);
+  void execute(VarState& state, Program& program) const override;
+
+ private:
+  std::unique_ptr<Expression> ptrExpression;
+};
+
+class LetStatement : public Statement {
+ public:
+  explicit LetStatement(const std::string& originLine,
+                        std::unique_ptr<Expression> ptr, std::string name);
+  void execute(VarState& state, Program& program) const override;
+
+ private:
+  std::unique_ptr<Expression> ptrExpression;
+  std::string name;
+};
+
+class InputStatement : public Statement {
+ public:
+  explicit InputStatement(const std::string& originLine, std::string name);
+  void execute(VarState& state, Program& program) const override;
+
+ private:
+  std::string name;
+};
+
+// If：左表达式，右表达式， op， line
+class IfStatement : public Statement {
+ public:
+  explicit IfStatement(const std::string& originLine,
+                       std::unique_ptr<Expression> left_ptr,
+                       std::unique_ptr<Expression> right_ptr, char op,
+                       int line);
+  void execute(VarState& state, Program& program) const override;
+
+ private:
+  std::unique_ptr<Expression> left_ptr;
+  std::unique_ptr<Expression> right_ptr;
+  char op;
+  int targetLine;
+};
 // TODO: Other statement types derived from Statement, e.g., GOTOStatement,
 // LetStatement, etc.

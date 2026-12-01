@@ -28,4 +28,60 @@ GotoStatement::GotoStatement(const std::string& originLine, int line)
 void GotoStatement::execute(VarState& state, Program& program) const {
   program.changePC(targetLine);
 }
+
+PrintStatement::PrintStatement(const std::string& originLine,
+                               std::unique_ptr<Expression> ptr)
+    : Statement(originLine), ptrExpression(std::move(ptr)) {}
+void PrintStatement::execute(VarState& state, Program& program) const {
+  std::cout << ptrExpression->evaluate(state) << '\n';
+}
+
+LetStatement::LetStatement(const std::string& originLine,
+                           std::unique_ptr<Expression> ptr, std::string name)
+    : Statement(originLine), ptrExpression(std::move(ptr)), name(name) {}
+void LetStatement::execute(VarState& state, Program& program) const {
+  int val = ptrExpression->evaluate(state);
+  state.setValue(name, val);
+}
+
+InputStatement::InputStatement(const std::string& originLine, std::string name)
+    : Statement(originLine), name(name) {}
+void InputStatement::execute(VarState& state, Program& program) const {
+  std::cout << " ? ";
+  int val;
+  std::cin >> val;
+  state.setValue(name, val);
+}
+
+IfStatement::IfStatement(const std::string& originLine,
+                         std::unique_ptr<Expression> left_ptr,
+                         std::unique_ptr<Expression> right_ptr, char op,
+                         int line)
+    : Statement(originLine),
+      left_ptr(std::move(left_ptr)),
+      right_ptr(std::move(right_ptr)),
+      op(op),
+      targetLine(line) {}
+void IfStatement::execute(VarState& state, Program& program) const {
+    int left_val = left_ptr->evaluate(state);
+    int right_val = right_ptr->evaluate(state);
+    bool result = 0;
+    switch(op) {
+        case '=': {
+            if (left_val == right_val) result = 1;
+            break;
+        }
+        case '<': {
+            if (left_val < right_val) result = 1;
+            break;
+        }
+        case '>': {
+            if (left_val > right_val) result = 1;
+            break;
+        }
+    }
+    if (result) {
+        program.changePC(targetLine);
+    }
+}
 // TODO: Imply interfaces declared in the Statement.hpp.
