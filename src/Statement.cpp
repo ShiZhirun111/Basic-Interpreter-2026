@@ -47,10 +47,26 @@ void LetStatement::execute(VarState& state, Program& program) const {
 InputStatement::InputStatement(const std::string& originLine, std::string name)
     : Statement(originLine), name(name) {}
 void InputStatement::execute(VarState& state, Program& program) const {
-  std::cout << " ? ";
-  int val;
-  std::cin >> val;
-  state.setValue(name, val);
+  int val = 0;
+  while (true) {
+    std::cout << " ? ";
+    std::string line;
+    if (!std::getline(std::cin, line)) {
+      return;
+    }
+    // 要拦截不是数字的输入
+    std::istringstream str(line);  // 把line转化成输入流
+    int val = 0;
+    char check;
+    if (str >> val) {         // 读取是否成功
+      if (!(str >> check)) {  // 检查是否有多余的部分
+        state.setValue(name, val);
+        return;
+      }
+    }
+    // 非法输入
+    std::cout << "INVALID NUMBER\n";
+  }
 }
 
 IfStatement::IfStatement(const std::string& originLine,
@@ -63,25 +79,25 @@ IfStatement::IfStatement(const std::string& originLine,
       op(op),
       targetLine(line) {}
 void IfStatement::execute(VarState& state, Program& program) const {
-    int left_val = left_ptr->evaluate(state);
-    int right_val = right_ptr->evaluate(state);
-    bool result = 0;
-    switch(op) {
-        case '=': {
-            if (left_val == right_val) result = 1;
-            break;
-        }
-        case '<': {
-            if (left_val < right_val) result = 1;
-            break;
-        }
-        case '>': {
-            if (left_val > right_val) result = 1;
-            break;
-        }
+  int left_val = left_ptr->evaluate(state);
+  int right_val = right_ptr->evaluate(state);
+  bool result = 0;
+  switch (op) {
+    case '=': {
+      if (left_val == right_val) result = 1;
+      break;
     }
-    if (result) {
-        program.changePC(targetLine);
+    case '<': {
+      if (left_val < right_val) result = 1;
+      break;
     }
+    case '>': {
+      if (left_val > right_val) result = 1;
+      break;
+    }
+  }
+  if (result) {
+    program.changePC(targetLine);
+  }
 }
 // TODO: Imply interfaces declared in the Statement.hpp.
