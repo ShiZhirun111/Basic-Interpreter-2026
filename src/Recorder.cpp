@@ -41,5 +41,5 @@ void Recorder::printLines() const {
 int Recorder::nextLine(int line) const noexcept {
     auto temp = lines_.upper_bound(line);
     if (temp != lines_.end()) return temp->first;
-    else return -1;
+    else return -1;  // 代表run结束了
 }

@@ -18,7 +18,7 @@ class Program {
   void list() const;
   void clear();
 
-  void execute(Statement* stmt);
+  void execute(const Statement* stmt);
 
   int getPC() const noexcept;
   void changePC(int line);
@@ -27,8 +27,9 @@ class Program {
  private:
   Recorder recorder_;
   VarState vars_;
-  int programCounter_;
-  bool programEnd_;
+  int programCounter_ = 0;
+  bool programEnd_ = false;
+  bool pcChanged_ = false;  // pc是否Goto或If
 
   void resetAfterRun() noexcept;
 };

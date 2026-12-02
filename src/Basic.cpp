@@ -20,6 +20,7 @@ int main() {
     }
     try {
       // TODO: The main function.
+      TokenStream tokens = lexer.tokenize(line);
     } catch (const BasicError& e) {
       std::cout << e.message() << "\n";
     }
