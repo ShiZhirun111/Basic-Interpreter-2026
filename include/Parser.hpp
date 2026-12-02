@@ -20,7 +20,7 @@ class ParsedLine {
   void setLine(int line);
   std::optional<int> getLine();
   void setStatement(Statement* stmt);
-  Statement* getStatement() const;
+  Statement* getStatement() const;  // 如果只有行号，为空指针
   Statement* fetchStatement();
 };
 
