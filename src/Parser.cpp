@@ -195,7 +195,9 @@ Statement* Parser::parseIf(TokenStream& tokens,
   int targetLine = parseLiteral(lineToken);
 
   // TODO: create a corresponding stmt and return it.
-  return new IfStatement(originLine, std::unique_ptr<Expression>(leftExpr), std::unique_ptr<Expression>(rightExpr), op, targetLine);
+  return new IfStatement(originLine, std::unique_ptr<Expression>(leftExpr),
+                         std::unique_ptr<Expression>(rightExpr), op,
+                         targetLine);
 }
 
 Statement* Parser::parseRem(TokenStream& tokens,

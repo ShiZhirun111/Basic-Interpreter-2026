@@ -69,20 +69,22 @@ int main() {
             break;
         }
       }
-      
+
       ParsedLine parsed = parser.parseLine(tokens, line);
       std::optional<int> num = parsed.getLine();
       if (num.has_value()) {
-         if (num <= 0) {
+        if (num <= 0) {
           throw BasicError("LINE NUMBER ERROR");
-         }
-         if (parsed.getStatement() != nullptr) {
-          program.addStmt(num.value(), parsed.fetchStatement());  // fetch而非get，否则record delete时double delete
-         } else {
+        }
+        if (parsed.getStatement() != nullptr) {
+          program.addStmt(num.value(),
+                          parsed.fetchStatement());  // fetch而非get，否则record
+                                                     // delete时double delete
+        } else {
           program.removeStmt(num.value());
-         }
+        }
       } else {
-        program.execute(parsed.getStatement());  //立即执行的命令
+        program.execute(parsed.getStatement());  // 立即执行的命令
       }
     } catch (const BasicError& e) {
       std::cout << e.message() << "\n";

@@ -47,7 +47,6 @@ void LetStatement::execute(VarState& state, Program& program) const {
 InputStatement::InputStatement(const std::string& originLine, std::string name)
     : Statement(originLine), name(name) {}
 void InputStatement::execute(VarState& state, Program& program) const {
-  int val = 0;
   while (true) {
     std::cout << " ? ";
     std::string line;
@@ -58,11 +57,9 @@ void InputStatement::execute(VarState& state, Program& program) const {
     std::istringstream str(line);  // 把line转化成输入流
     int val = 0;
     char check;
-    if (str >> val) {         // 读取是否成功
-      if (!(str >> check)) {  // 检查是否有多余的部分
-        state.setValue(name, val);
-        return;
-      }
+    if (str >> val && !(str >> check)) {  // 读取是否成功  检查是否有多余的部分
+      state.setValue(name, val);
+      return;
     }
     // 非法输入
     std::cout << "INVALID NUMBER\n";

@@ -21,9 +21,9 @@ void Program::run() {
     auto stmt = recorder_.get(programCounter_);
     try {
       execute(stmt);
-    } catch(const BasicError &error) {
-        std::cout << error.message() << '\n';
-        programEnd_ = true;
+    } catch (const BasicError& error) {
+      std::cout << error.message() << '\n';
+      programEnd_ = true;
     }
 
     if (!pcChanged_) {
